@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Master</title>
+
+<style>
+  
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#000;
+  color:#fff;
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem 2.5rem;
+  background:linear-gradient(90deg,#6e8efb,#a777e3);
+}
+.logo{
+  font-size:1.6rem;
+  font-weight:bold;
+}
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:1.5rem;
+}
+.nav-links a{
+  color:white;
+  text-decoration:none;
+}
+
+.about{
+  padding:80px 90px;
+}
+
+.about-card{
+  background: rgba(20, 20, 30, 10);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 55px 60px;
+  box-shadow: 0 0 40px rgba(110,142,251,0.35);
+  border: 8px solid rgba(255,255,255,0.08);
+  text-align: center;
+}
+
+.about-card h1{
+  font-size:2.6rem;
+  font-weight:700;
+  margin-bottom:18px;
+}
+
+.divider{
+  width: 90px;
+  height: 4px;
+  background: linear-gradient(90deg, #6e8efb, #a777e3);
+  border-radius: 10px;
+  margin: 25px auto;
+}
+
+.about-main{
+  font-size:1.15rem;
+  line-height:1.9;
+  color:#e8e8e8;
+  margin-bottom:22px;
+}
+
+.about-main span{
+  color:#6e8efb;
+  font-weight:600;
+}
+
+.about-sub{
+  font-size:1.05rem;
+  line-height:1.7;
+  color:#cfcfcf;
+}
+
+.about-footer{
+  margin-top:30px;
+  font-size:0.95rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#a777e3;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
+  padding:40px 80px;
+}
+
+.card{
+  position:relative;
+  border-radius:18px;
+  overflow:hidden;
+  cursor:pointer;
+  background:#111;
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+
+.card img{
+  width:100%;
+  height:240px;
+  object-fit:contain;
+  background:#000;
+}
+
+.card h3{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  padding:15px;
+  background:rgba(0,0,0,0.75);
+  text-align:center;
+  font-size:1.2rem;
+}
+
+.card:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 30px rgba(110,142,251,0.7);
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#111;
+  color:#aaa;
+  margin-top:30px;
+}
+
+@media(max-width:900px){
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+    padding:30px;
+  }
+}
+@media(max-width:600px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">🎓 Quiz Master</div>
+  <ul class="nav-links">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="logout.html">Logout</a></li>
+  </ul>
+</nav>
+
+<section class="about">
+  <div class="about-card">
+    <h1>Built to Learn. Designed to Play.</h1>
+    <div class="divider"></div>
+
+    <p class="about-main">
+      <span>Quiz Master</span> is an interactive quiz platform developed by
+      <b>Lakshmi</b> and <b>Nandini</b>, Computer Science students with a strong
+      interest in building engaging and educational web applications.
+    </p>
+
+    <p class="about-sub">
+      The platform encourages active learning by offering quizzes in
+      <strong>General Knowledge</strong>, <strong>Mathematics</strong>,
+      <strong>Science</strong>, <strong>Social Studies</strong>,
+      and <strong>Trivia</strong>, transforming knowledge testing into a fun experience.
+    </p>
+
+    <p class="about-footer">
+      Simple • Interactive • Knowledge-Driven
+    </p>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="card" onclick="startQuiz('General Knowledge')">
+    <img src="Photo-1.png">
+    <h3>General Knowledge</h3>
+  </div>
+
+  <div class="card" onclick="startQuiz('Maths')">
+    <img src="Photo-2.png">
+    <h3>Maths</h3>
+  </div>
+
+  <div class="card" onclick="startQuiz('Science')">
+    <img src="Photo-4.png">
+    <h3>Science</h3>
+  </div>
+
+  <div class="card" onclick="startQuiz('Social Studies')">
+    <img src="Photo-3.webp">
+    <h3>Social Studies</h3>
+  </div>
+
+  <div class="card" onclick="startQuiz('Movies')">
+    <img src="Photo-6.png">
+    <h3>Movies</h3>
+  </div>
+
+  <div class="card" onclick="startQuiz('Trivia')">
+    <img src="Photo-7.png">
+    <h3>Trivia</h3>
+  </div>
+  <div class="card" onclick="startQuiz('All')">
+    <img src="Photo-8.png">
+    <h3>All</h3>
+  </div>
+</div>
+
+<footer>
+© 2026 Quiz Master | Designed by Lakshmi & Nandini
+</footer>
+
+<script>
+function startQuiz(category){
+  window.location.href = "quiz.html?topic=" + category;
+}
+</script>
+
+
+</body>
+</html>

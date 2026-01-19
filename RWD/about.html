@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About | Quiz Master</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#000;
+  color:#fff;
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem 2.5rem;
+  background:linear-gradient(90deg,#6e8efb,#a777e3);
+}
+
+.logo{
+  font-size:1.6rem;
+  font-weight:bold;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:1.5rem;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+}
+
+.section{
+  padding:80px 90px;
+}
+
+.section h1{
+  font-size:2.4rem;
+  margin-bottom:10px;
+}
+
+.section p{
+  color:#ddd;
+  line-height:1.8;
+}
+
+.hero{
+  text-align:center;
+}
+
+.hero span{
+  color:#6e8efb;
+  font-weight:bold;
+}
+
+.card-row{
+  display:flex;
+  gap:30px;
+  margin-top:40px;
+  flex-wrap:wrap;
+}
+
+.info-card{
+  flex:1;
+  min-width:280px;
+  background: rgba(20, 20, 30, 10);
+  backdrop-filter: blur(12px);
+  padding:30px;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,0.08);
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+
+.info-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 30px rgba(22,64,64,0.9);
+}
+
+.info-card h3{
+  color:#9ff0e5;
+}
+
+.features{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.feature{
+  position: relative;
+  background:#444444;
+  padding: 30px 25px;
+  border-radius: 20px;
+  text-align: center;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.feature:hover{
+  transform: translateY(-8px);
+}
+
+.feature h4{
+  margin-bottom: 10px;
+  color: #a5b4fc;
+}
+
+.section
+{
+  text-align: center;
+}
+
+.tech{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-top:30px;
+  justify-content: center;
+}
+.tech span{
+  padding:12px 20px;
+  background:#111;
+  border-radius:30px;
+  border:1px solid #333;
+}
+
+.goal{
+  text-align:center;
+  background:#444444;
+  padding:60px;
+  border-radius:20px;
+  margin-top:40px;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#111;
+  color:#aaa;
+  margin-top:30px;
+}
+
+@media(max-width:900px){
+  .features{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">🎓 Quiz Master</div>
+  <ul class="nav-links">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="logout.html">Logout</a></li>
+  </ul>
+</nav>
+
+<section class="section hero">
+  <h1>About <span>Quiz Master</span></h1>
+  <p>
+    Quiz Master is a knowledge-based interactive quiz platform designed
+    to make learning engaging, simple, and enjoyable for students.
+  </p>
+</section>
+
+<section class="section">
+  <h1>Who We Are</h1>
+
+  <div class="card-row">
+    <div class="info-card">
+      <h3>Lakshmi</h3>
+      <p>
+        A Computer Science student interested in web development and
+        creating user-friendly applications using modern technologies.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <h3>Nandini</h3>
+      <p>
+        An enthusiastic learner with interest in problem solving,
+        quizzes, and designing interactive learning experiences.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h1>What This Project Does</h1>
+
+  <div class="features">
+    <div class="feature">
+      <h4>Interactive Quizzes</h4>
+      <p>Users can choose quiz categories and test their knowledge.</p>
+    </div>
+
+    <div class="feature">
+      <h4>User-Friendly Design</h4>
+      <p>Clean layout with easy navigation and visual clarity.</p>
+    </div>
+
+    <div class="feature">
+      <h4>Learning Through Play</h4>
+      <p>Transforms traditional learning into an enjoyable experience.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h1>Why We Built Quiz Master</h1>
+  <p>
+    Traditional learning platforms often overwhelm students with information, making learning feel <span style="color:#6e8efb; font-weight:bold;">tedious and boring</span>.<br><br>
+    We created <span style="color:#6e8efb; font-weight:bold;">Quiz Master</span> to change that — to make learning <span style="color:#9ff0e5; font-weight:bold;">interactive, fun, and engaging</span>.<br><br>
+    Our goal is to encourage <span style="color:#a5b4fc; font-weight:bold;">curiosity, self-assessment, and confident learning</span> in students by providing a platform where knowledge meets play.
+  </p>
+</section>
+
+
+<section class="section">
+  <h1>Technologies Used</h1>
+  <div class="tech">
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>JavaScript</span>
+    <span>Responsive Design</span>
+  </div>
+</section>
+
+<section class="goal">
+  <h1>Our Goal</h1>
+  <p>
+    To build a simple yet powerful quiz platform that encourages
+    curiosity, learning, and self-assessment.
+  </p>
+</section>
+
+<footer>
+  © 2026 Quiz Master | Designed by Lakshmi & Nandini
+</footer>
+
+</body>
+</html>

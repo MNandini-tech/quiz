@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quiz | Quiz Master</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#000;
+  color:#fff;
+}
+
+.header{
+  text-align:left;
+  padding:18px;
+  font-size:1.6rem;
+  font-weight:bold;
+  background:linear-gradient(90deg,#6e8efb,#a777e3);
+}
+
+.quiz-container{
+  max-width:760px;
+  margin:50px auto;
+  background:#111;
+  padding:40px;
+  border-radius:22px;
+  box-shadow:0 0 45px rgba(110,142,251,0.45);
+}
+
+.qno{
+  color:#a5b4fc;
+  margin-bottom:10px;
+  font-size:0.95rem;
+}
+
+.question{
+  font-size:1.3rem;
+  margin-bottom:20px;
+}
+
+.option{
+  background:#1a1a1a;
+  padding:15px;
+  margin:12px 0;
+  border-radius:12px;
+  cursor:pointer;
+  transition:0.3s;
+  position:relative;
+}
+
+.option:hover{
+  background:#2a2a2a;
+}
+
+.correct{
+  background:#1f8a70 !important;
+}
+
+.wrong{
+  background:#b83b3b !important;
+}
+
+.option span{
+  position:absolute;
+  right:18px;
+  font-size:1.3rem;
+}
+
+.disabled{
+  pointer-events:none;
+}
+
+.footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:30px;
+}
+
+.score-box{
+  font-weight:bold;
+  color:#9ff0e5;
+}
+
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:25px;
+  background:#a777e3;
+  color:white;
+  cursor:pointer;
+  font-size:15px;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🎓 Quiz Master</div>
+
+<div class="quiz-container">
+  <div class="qno" id="qno"></div>
+  <div class="question" id="question"></div>
+  <div id="options"></div>
+
+  <div class="footer">
+    <div class="score-box" id="score">Score: 0</div>
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  </div>
+</div>
+
+<script>
+
+const quizBank = {
+
+"General Knowledge":[
+ {q:"Which country has the longest coastline?", o:["USA","Russia","Canada","Australia"], a:2},
+ {q:"Which gas is most abundant in Earth’s atmosphere?", o:["Oxygen","Carbon Dioxide","Nitrogen","Hydrogen"], a:2},
+ {q:"Which year did the Berlin Wall fall?", o:["1985","1987","1989","1991"], a:2},
+ {q:"Who was the first woman Prime Minister in the world?", o:["Indira Gandhi","Margaret Thatcher","Sirimavo Bandaranaike","Golda Meir"], a:2},
+ {q:"Sorrow of China river?", o:["Yangtze","Yellow River","Mekong","Pearl River"], a:1}
+],
+
+"Maths":[
+ {q:"Derivative of x²?", o:["x","2x","x²","2"], a:1},
+ {q:"log₁₀ 100 = ?", o:["0","1","2","10"], a:2},
+ {q:"Area of circle formula?", o:["2πr","πr²","πd","r²"], a:1},
+ {q:"2x − 6 = 0 → x = ?", o:["1","2","3","4"], a:2},
+ {q:"Value of π (approx)?", o:["3.14","3.41","3.04","3.24"], a:0}
+],
+
+"Science":[
+ {q:"Unit of resistance?", o:["Volt","Ampere","Ohm","Watt"], a:2},
+ {q:"Vitamin produced by sunlight?", o:["A","B","C","D"], a:3},
+ {q:"pH of pure water?", o:["5","6","7","8"], a:2},
+ {q:"Speed of light?", o:["3×10⁶","3×10⁸","3×10⁷","3×10⁵"], a:1},
+ {q:"Blood purification organ?", o:["Heart","Liver","Kidney","Lungs"], a:2}
+],
+
+"Social Studies": [
+ {q:"Who is known as the Father of the Indian Constitution?", o:["Mahatma Gandhi","Jawaharlal Nehru","B.R. Ambedkar","Rajendra Prasad"], a:2},
+ {q:"Which article of the Indian Constitution deals with Right to Equality?", o:["Article 12","Article 14","Article 19","Article 21"], a:1},
+ {q:"The French Revolution began in which year?", o:["1776","1789","1815","1857"], a:1},
+ {q:"Which empire built the Taj Mahal?", o:["Mughal","Maurya","Gupta","British"], a:0},
+ {q:"Who was the first Governor-General of independent India?", o:["Lord Mountbatten","C. Rajagopalachari","Jawaharlal Nehru","Dr. Rajendra Prasad"], a:0}
+],
+
+"Movies":[
+ {q:"First Indian sound film?", o:["Alam Ara","Mother India","Sholay","Lagaan"], a:0},
+ {q:"Director of Titanic?", o:["Nolan","Cameron","Spielberg","Scorsese"], a:1},
+ {q:"Oscar song ‘Naatu Naatu’ film?", o:["RRR","Pushpa","KGF","Baahubali"], a:0},
+ {q:"First 3D Indian film?", o:["Robot","Ra.One","My Dear Kuttichathan","Avatar"], a:2},
+ {q:"Highest grossing film?", o:["Titanic","Avatar","Endgame","Avatar 2"], a:3}
+],
+
+"Trivia": [
+ {q:"What is the only mammal capable of true flight?", o:["Flying squirrel","Bat","Owl","Penguin"], a:1},
+ {q:"Which planet is known as the Red Planet?", o:["Venus","Mars","Jupiter","Mercury"], a:1},
+ {q:"What does 'www' stand for?", o:["World Web Wide","World Wide Web","Wide World Web","Web World Wide"], a:1},
+ {q:"Which is the smallest prime number?", o:["0","1","2","3"], a:2},
+ {q:"Which animal is known as the Ship of the Desert?", o:["Horse","Camel","Elephant","Donkey"], a:1}
+],
+
+"ALL": [
+ {q:"Which language is used for styling web pages?", o:["HTML","JQuery","CSS","XML"], a:2},
+ {q:"Who directed the movie 'Avatar'?", o:["James Cameron","Christopher Nolan","Steven Spielberg","Ridley Scott"], a:0},
+ {q:"What is the capital of Japan?", o:["Beijing","Seoul","Tokyo","Bangkok"], a:2},
+ {q:"Who suffers most during colleges?", o:["Students","Teacherd","Principal","Parents"], a:0},
+ {q:"Which planet has the most moons?", o:["Earth","Mars","Jupiter","Venus"], a:2}
+],
+
+};
+
+const params = new URLSearchParams(window.location.search);
+let topic = params.get("topic");
+
+let questions = quizBank[topic];
+let index = 0;
+let score = 0;
+
+function loadQuestion(){
+  document.getElementById("nextBtn").style.display="none";
+  document.getElementById("qno").innerText = 
+    `Question ${index+1} of ${questions.length}`;
+
+  document.getElementById("question").innerText = questions[index].q;
+  document.getElementById("options").innerHTML="";
+
+  questions[index].o.forEach((opt,i)=>{
+    let div=document.createElement("div");
+    div.className="option";
+    div.innerHTML = opt;
+    div.onclick=()=>checkAnswer(div,i);
+    document.getElementById("options").appendChild(div);
+  });
+}
+
+function checkAnswer(el,ans){
+  let options=document.querySelectorAll(".option");
+  options.forEach(o=>o.classList.add("disabled"));
+
+  if(ans===questions[index].a){
+    el.classList.add("correct");
+    el.innerHTML += "<span>✔</span>";
+    score++;
+  }else{
+    el.classList.add("wrong");
+    el.innerHTML += "<span>✖</span>";
+    options[questions[index].a].classList.add("correct");
+    options[questions[index].a].innerHTML += "<span>✔</span>";
+  }
+
+  document.getElementById("score").innerText="Score: "+score;
+  document.getElementById("nextBtn").style.display="inline-block";
+}
+
+function nextQuestion(){
+  index++;
+  if(index<questions.length){
+    loadQuestion();
+  }else{
+    showResult();
+  }
+}
+
+function showResult(){
+  let quote="";
+  if(score===5) quote="🌟 Excellence is a habit, not an act.";
+  else if(score===4) quote="💪 Great job! You're almost perfect.";
+  else if(score===3) quote="🙂 Keep practicing, progress is happening.";
+  else quote="⚠ Every failure is a step towards success.";
+
+  document.querySelector(".quiz-container").innerHTML=`
+    <h2>Quiz Completed 🎉</h2>
+    <p>Your Score: <b>${score} / 5</b></p>
+    <p><i>${quote}</i></p>
+    <button style="display:inline-block;margin-top:20px;"
+      onclick="location.href='home.html'">Try Again</button>
+  `;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
